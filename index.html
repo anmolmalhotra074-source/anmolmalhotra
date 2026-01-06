@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anmol Malhotra | Law & Technology</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #fef8f0;
+            color: #4a4a4a;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .terminal-header {
+            background: #fff9f0;
+            border: 2px solid #e8d5c4;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(255, 140, 105, 0.1);
+        }
+
+        .terminal-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .terminal-button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .red { background: #ff5f56; }
+        .yellow { background: #ffbd2e; }
+        .green { background: #27c93f; }
+
+        h1 {
+            color: #d4735e;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 24px;
+            background: #d4735e;
+            animation: blink 1s infinite;
+            margin-left: 5px;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .subtitle {
+            color: #8a7968;
+            font-size: 1.1em;
+        }
+
+        .contact-links {
+            margin-top: 15px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            color: #d4735e;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-bottom: 1px solid transparent;
+        }
+
+        .contact-links a:hover {
+            border-bottom: 1px solid #d4735e;
+            text-shadow: 0 0 10px rgba(212, 115, 94, 0.3);
+        }
+
+        section {
+            margin-bottom: 50px;
+        }
+
+        h2 {
+            color: #d4735e;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2::before {
+            content: '>';
+            color: #d4735e;
+        }
+
+        .card {
+            background: #fff9f0;
+            border: 2px solid #e8d5c4;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4735e, transparent);
+            transition: 0.5s;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            border-color: #d4735e;
+            box-shadow: 0 4px 20px rgba(212, 115, 94, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .card h3 {
+            color: #5a4a3a;
+            margin-bottom: 8px;
+            font-size: 1.3em;
+        }
+
+        .card .meta {
+            color: #a89580;
+            font-size: 0.9em;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #6a5a4a;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-tag {
+            background: #fff9f0;
+            border: 2px solid #e8d5c4;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-align: center;
+            transition: all 0.3s;
+            color: #5a4a3a;
+        }
+
+        .skill-tag:hover {
+            border-color: #d4735e;
+            background: rgba(212, 115, 94, 0.1);
+            color: #d4735e;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e8d5c4;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -35px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #d4735e;
+            box-shadow: 0 0 10px rgba(212, 115, 94, 0.5);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #a89580;
+            border-top: 2px solid #e8d5c4;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="terminal-header">
+                <div class="terminal-bar">
+                    <div class="terminal-button red"></div>
+                    <div class="terminal-button yellow"></div>
+                    <div class="terminal-button green"></div>
+                </div>
+                <h1>Anmol Malhotra<span class="cursor"></span></h1>
+                <p class="subtitle">4th Year Law Student | Legal Tech Enthusiast | Dehradun, Uttarakhand</p>
+                <div class="contact-links">
+                    <a href="mailto:anmolmalhotra34@gmail.com">anmolmalhotra34@gmail.com</a>
+                    <a href="tel:+917579242638">+91 7579242638</a>
+                    <a href="#" target="_blank">LinkedIn</a>
+                    <a href="#" target="_blank">GitHub</a>
+                </div>
+            </div>
+        </header>
+
+        <section>
+            <h2>About</h2>
+            <div class="card">
+                <p>Pursuing B.Sc. LL.B. (Hons.) at National Forensic Sciences University, Gandhinagar. My work bridges the intersection of law and technology, with experience in criminal law, cyber security law, environmental law, and legal tech innovation. Currently serving as Convener of Social Media Committee and Advisor to Vaidyam: Literary & Debate Society at SLFJPS.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Experience Highlights</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="card">
+                        <h3>Rab and Rab Associates LLP</h3>
+                        <p class="meta">Legal Intern | Dec 2025 - Jan 2026</p>
+                        <p>Environmental Law, RERA, NDPS Act - Drafting counter affidavits and appeals before High Court and appellate tribunals.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="card">
+                        <h3>Pavan Duggal Associates</h3>
+                        <p class="meta">Research Intern | June-July 2025</p>
+                        <p>Specialized research on Cyber Security, Metaverse, Blockchain, and Quantum AI at niche cyber law firm.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="card">
+                        <h3>Chambers of Senior Advocate K.K. Manan</h3>
+                        <p class="meta">Legal Intern | May 2024 & July 2025</p>
+                        <p>Criminal law practice at Delhi High Court - Case research, bail applications, and synopsis drafting.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="card">
+                        <h3>Central Information Commission</h3>
+                        <p class="meta">Legal Intern | July 2023</p>
+                        <p>Legal writing, case briefs, and practical application of RTI Act, 2005 under Hon'ble Information Commissioner.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Skills & Technologies</h2>
+            <div class="skills-grid">
+                <div class="skill-tag">Legal Research</div>
+                <div class="skill-tag">Contract Drafting</div>
+                <div class="skill-tag">Criminal Law</div>
+                <div class="skill-tag">Cyber Law</div>
+                <div class="skill-tag">C, C++, Java</div>
+                <div class="skill-tag">Python</div>
+                <div class="skill-tag">MS Office Suite</div>
+                <div class="skill-tag">Manupatra, SCC</div>
+                <div class="skill-tag">Moot Court</div>
+                <div class="skill-tag">International Arbitration</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Achievements</h2>
+            <div class="card">
+                <h3>10th NLIU International Arbitration Moot, 2025</h3>
+                <p class="meta">Oralist | April 2025</p>
+                <p>Represented NFSU in International Commercial Arbitration, International Environmental Law, and CISG.</p>
+            </div>
+            <div class="card">
+                <h3>India Juris - DNLU National Moot Court 2025</h3>
+                <p class="meta">Oralist | September 2025</p>
+                <p>Constitutional Law and Law of Arbitration competition representing university.</p>
+            </div>
+            <div class="card">
+                <h3>Certificate Course: Contract Drafting & Negotiations</h3>
+                <p class="meta">June-July 2024</p>
+                <p>Instructed by partners from Cyril Amarchand Mangaldas, IndusLaw, and Shardul Amarchand Mangaldas.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 Anmol Malhotra. Built with passion for law and technology.</p>
+        </footer>
+    </div>
+</body>
+</html>
